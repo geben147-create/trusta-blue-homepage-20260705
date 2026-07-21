@@ -18,13 +18,11 @@ import {
 /* 1. Escalation Pipeline - Section 05 */
 export function EscalationPipeline() {
   const steps = [
-    { label: "광고 반려", desc: "시작은 광고 승인 보류" },
-    { label: "콘텐츠 삭제", desc: "지속 위반 시 게시물 강제 삭제" },
-    { label: "검색 노출 제한", desc: "알고리즘 필터에 의한 쉐도우밴" },
-    { label: "계정 제한", desc: "공식 브랜드 프로필 비활성화" },
-    { label: "문의 감소", desc: "소비자 유입 및 신뢰 획득 급감" },
-    { label: "영업 정지", desc: "부당광고 적발 시 화장품 영업정지 및 행정처분" },
-    { label: "브랜드 신뢰 하락", desc: "시장 퇴출 및 대외 이미지 회복 불가" }
+    { label: "광고 반려", desc: "문구 하나로 광고 집행이 멈출 수 있습니다." },
+    { label: "콘텐츠 수정", desc: "이미 만든 이미지와 대본을 다시 손봐야 합니다." },
+    { label: "노출 감소", desc: "캠페인 일정과 고객 도달이 함께 늦어집니다." },
+    { label: "계정 제한", desc: "반복되는 위반은 계정 운영에도 영향을 줄 수 있습니다." },
+    { label: "영업 손실", desc: "광고·판매 중단 기간만큼 기대 매출이 멈춥니다." }
   ];
 
   return (
@@ -39,7 +37,7 @@ export function EscalationPipeline() {
       </div>
 
       {/* Horizontal visual line on desktop, vertical on mobile */}
-      <div className="grid grid-cols-1 md:grid-cols-7 gap-3 relative pt-2">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-3 relative pt-2">
         {steps.map((step, idx) => (
           <div key={idx} className="relative bg-white border border-slate-200 p-4 rounded-xl shadow-xs text-center flex flex-col justify-between hover:border-rose-300 transition group">
             {/* Number badge */}
@@ -52,7 +50,7 @@ export function EscalationPipeline() {
               <p className="text-[10px] text-slate-400 mt-1 leading-tight font-sans break-keep">{step.desc}</p>
             </div>
 
-            {idx < 6 && (
+            {idx < steps.length - 1 && (
               <div className="hidden md:block absolute top-1/2 -translate-y-1/2 -right-2 z-10 text-rose-400 font-bold">
                 <ArrowRight className="w-3.5 h-3.5" />
               </div>
@@ -64,8 +62,8 @@ export function EscalationPipeline() {
       <div className="bg-rose-50 border border-rose-100/50 p-4 rounded-2xl flex items-start gap-3">
         <AlertTriangle className="w-4.5 h-4.5 text-rose-500 shrink-0 mt-0.5" />
         <div className="text-xs text-slate-600 leading-relaxed font-sans">
-          <p className="font-bold text-rose-700 mb-0.5">중국 주요 플랫폼에서는 허위·과장 표현이 반복될 경우 계정 자체의 운영이 막힐 수 있습니다.</p>
-          문제는 벌금보다 운영 중단입니다. 계정이 막히면 팔로워, 리뷰, 콘텐츠 자산까지 한 번에 멈춥니다. 문구 하나가 가벼운 수정으로 끝나지 않을 수 있습니다.
+          <p className="font-bold text-rose-700 mb-0.5">문구 하나가 운영 중단과 기대 매출 손실로 이어질 수 있습니다.</p>
+          처음에는 광고 반려 하나로 시작됩니다. 그러나 수정 비용, 노출 감소, 계정 제한과 기대 매출 손실로 번질 수 있습니다.
         </div>
       </div>
     </div>
@@ -485,23 +483,22 @@ export function ChatbotFlow() {
 /* 5. Infinite Loop Process - Section 25 */
 export function InfiniteLoopProcess() {
   const steps = [
-    { num: "1", title: "브랜드 진단", text: "현재 쓰는 문구, 제품 특징, 국가별 목표를 확인합니다." },
-    { num: "2", title: "국가·소비자 분석", text: "진출 국가별 소비자 언어와 표현 기준을 봅니다." },
-    { num: "3", title: "채널 전략", text: "핵심 채널과 보조 채널을 나누고, 채널별 역할을 정합니다." },
-    { num: "4", title: "위험 문구 검수", text: "효능 보장, 의약품 오인, 최상급 표현, 플랫폼 리스크를 확인합니다." },
-    { num: "5", title: "채널별 문구 보정", text: "단순 번역이 아니라 각 플랫폼에 맞게 다시 씁니다." },
-    { num: "6", title: "콘텐츠 운영", text: "월간 캘린더에 맞춰 콘텐츠를 제작하고 검수합니다." },
-    { num: "7", title: "문의·상담·구매 전환", text: "챗봇, 상담 문구, 안심 구매 흐름으로 연결합니다." },
-    { num: "8", title: "리포트 개선", text: "성과와 리스크를 함께 보고 다음 달 문구와 채널 비중을 조정합니다." }
+    { num: "1", title: "자료 확인", text: "현재 광고 문구와 제품 자료를 확인합니다." },
+    { num: "2", title: "고객 고민", text: "고객이 공감할 문제 상황과 구매 이유를 정리합니다." },
+    { num: "3", title: "문구 검수", text: "위험 표현과 근거가 필요한 문장을 분리합니다." },
+    { num: "4", title: "구매 카피", text: "제품의 사용 가치와 다음 행동이 살아 있도록 다시 씁니다." },
+    { num: "5", title: "8컷 제작", text: "후킹부터 구매 CTA까지 인스타툰 흐름을 설계합니다." },
+    { num: "6", title: "최종 검수", text: "이미지 안의 문구, 캡션과 CTA를 함께 확인합니다." },
+    { num: "7", title: "월간 개선", text: "반응이 좋았던 문구와 이미지 구조를 다음 달에 반영합니다." }
   ];
 
   return (
     <div className="w-full bg-slate-50 border border-slate-200/60 p-6 md:p-8 rounded-3xl space-y-6 text-left">
       <div className="text-center md:text-left">
         <span className="text-[10px] font-black tracking-widest text-[#0a58ff] bg-blue-50 border border-blue-100 rounded-full px-3 py-1 inline-block uppercase">
-          TRUSTA 올인원 통합 루프
+          문구 하나가 구매형 인스타툰이 되기까지
         </span>
-        <h4 className="text-base md:text-lg font-bold text-slate-900 mt-2">제작과 리스크 점검이 하나로 맞물려 굴러가는 무한 개선 순환계</h4>
+        <h4 className="display-font text-base md:text-lg font-bold text-slate-900 mt-2">자료 전달부터 검수, 제작, 개선까지 한 흐름으로 진행합니다.</h4>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -519,7 +516,7 @@ export function InfiniteLoopProcess() {
       <div className="bg-slate-100 p-4 rounded-2xl flex items-center justify-between text-xs text-slate-600 font-medium">
         <div className="flex items-center gap-2 font-sans">
           <RefreshCw className="w-4 h-4 text-[#0a58ff] animate-spin" />
-          <span>만드는 단계보다 점검하는 단계를 앞에 뒀습니다. 발행으로 끝나지 않고, 리포트와 개선을 거쳐 다시 1단계 브랜드 진단으로 영구 선순환됩니다.</span>
+          <span>만드는 단계보다 점검하는 단계를 앞에 뒀습니다. 발행으로 끝나지 않고, 리포트와 개선을 거쳐 다시 1단계 자료 확인으로 영구 선순환됩니다.</span>
         </div>
       </div>
     </div>

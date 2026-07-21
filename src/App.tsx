@@ -90,13 +90,13 @@ export default function App() {
 
           <div className="hidden sm:flex items-center gap-4">
             <span className="hidden lg:inline-block text-[10px] font-black tracking-widest text-slate-500 uppercase px-3 py-1 border border-slate-200 rounded-full bg-white shadow-xs">
-              GLOBAL K-BEAUTY COMPLIANCE OS
+              광고문구 검수 · 구매형 인스타툰
             </span>
             <button 
               onClick={() => scrollToSection('contact')}
               className="px-5 py-2.5 bg-slate-950 hover:bg-slate-800 text-white rounded-full text-xs font-black tracking-tight transition flex items-center gap-1.5 cursor-pointer"
             >
-              무료 리스크 진단 신청
+              광고 문구 무료 점검
               <ArrowRight className="w-3 h-3" />
             </button>
           </div>
@@ -105,6 +105,10 @@ export default function App() {
           <div className="sm:hidden">
             <button 
               onClick={() => setActiveMenu(!activeMenu)} 
+              type="button"
+              aria-label={activeMenu ? '메뉴 닫기' : '메뉴 열기'}
+              aria-expanded={activeMenu}
+              aria-controls="mobile-navigation"
               className="text-slate-800 focus:outline-none p-1.5 border border-slate-200 rounded-xl bg-white shadow-xs"
             >
               <Menu className="w-5 h-5" />
@@ -114,9 +118,9 @@ export default function App() {
 
         {/* Mobile Navigation Dropdown */}
         {activeMenu && (
-          <div className="sm:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3 shadow-lg">
+          <div id="mobile-navigation" className="sm:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3 shadow-lg">
             <div className="text-[10px] font-bold text-slate-400 tracking-wider uppercase">
-              GLOBAL K-BEAUTY COMPLIANCE OS
+              광고문구 검수 · 구매형 인스타툰
             </div>
             <div className="grid grid-cols-2 gap-2 text-xs font-bold text-slate-600">
               <button onClick={() => scrollToSection('surcharge-calc')} className="text-left py-2 hover:text-slate-950">과징금 계산기</button>
@@ -128,7 +132,7 @@ export default function App() {
               onClick={() => scrollToSection('contact')}
               className="w-full text-center py-3 bg-slate-950 hover:bg-slate-800 text-white rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5"
             >
-              <span>무료 리스크 진단 신청</span>
+              <span>광고 문구 무료 점검</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -146,25 +150,25 @@ export default function App() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0a58ff] opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0a58ff]"></span>
             </span>
-            <span>K-뷰티 글로벌 문구 검수 전략팀</span>
+            <span>국내 광고문구 리스크 검수</span>
           </div>
 
           <div className="space-y-6">
             <h1 className="text-4xl md:text-6xl font-serif font-black tracking-tight leading-[1.12] text-slate-950">
-              K-뷰티 해외 진출 전,<br />
-              <span className="text-[#0a58ff]">문구부터 검수하세요.</span>
+              광고 문구는 검수하고,<br />
+              <span className="text-[#0a58ff]">인스타툰은 구매를 부르게.</span>
             </h1>
             
             <p className="max-w-xl mx-auto text-sm md:text-base text-slate-500 font-medium leading-relaxed font-sans pt-2">
-              해외 시장은 이미 열렸습니다.<br />
-              문제는 제품이 아니라, 나라마다 다르게 해석되는 <strong className="text-slate-800 font-black">한 줄의 표현</strong>입니다.
+              위험 표현은 발행 전에 걸러내고,<br />
+              고객이 멈추고 믿고 행동하는 흐름으로 인스타툰을 만듭니다.
             </p>
           </div>
 
           {/* Danger words display card */}
           <div className="max-w-md mx-auto p-5 bg-white border border-slate-200/80 rounded-2xl shadow-xs space-y-4 text-left">
             <p className="text-xs text-slate-400 font-semibold leading-relaxed">
-              한국에서는 익숙한 문구도 일본에서는 과징금으로, 중국에서는 계정 제한으로, 미국에서는 의약품 주장으로 볼 수 있습니다.
+              익숙하게 사용하던 표현도 광고 기준에서는 다르게 판단될 수 있습니다. 발행 전에 먼저 확인해야 합니다.
             </p>
             <div className="grid grid-cols-3 gap-2 text-center text-xs font-black">
               <div className="p-2.5 bg-rose-50/50 text-rose-600 rounded-lg border border-rose-100/50">“피부재생”</div>
@@ -172,7 +176,7 @@ export default function App() {
               <div className="p-2.5 bg-rose-50/50 text-rose-600 rounded-lg border border-rose-100/50">“여드름 개선”</div>
             </div>
             <p className="text-[11px] text-slate-500 text-center font-bold">
-              익숙해서 더 위험한 표현들, 발행 전에 먼저 점검하세요.
+              위험 표현 · 근거 필요 문구를 발행 전에 확인합니다.
             </p>
           </div>
 
@@ -181,33 +185,33 @@ export default function App() {
               onClick={() => scrollToSection('contact')}
               className="px-8 py-4 bg-slate-950 hover:bg-slate-800 text-white rounded-full text-xs md:text-sm font-black flex items-center justify-center gap-2 transition shadow-lg cursor-pointer"
             >
-              무료 리스크 진단 신청
+              광고 문구들을 무료로 점검해보세요
             </button>
             <button
-              onClick={() => scrollToSection('surcharge-calc')}
+              onClick={() => scrollToSection('toon')}
               className="px-6 py-4 bg-white hover:bg-slate-50 text-slate-600 border border-slate-250 rounded-full text-xs md:text-sm font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              과징금 리스크 산출하기
+              구매형 인스타툰 보기
             </button>
           </div>
 
           <div className="text-center">
             <span className="text-[10px] text-slate-400 font-bold block">
-              ※ 현재 쓰는 문구 그대로 가져오시면 됩니다.
+              ※ 현재 쓰는 광고 문구 그대로 보내주세요.
             </span>
           </div>
         </div>
       </section>
 
       {/* 02. 숫자로 보는 문구 리스크 */}
-      <section className="py-20 bg-white border-b border-slate-200/50">
+      <section id="toon" className="py-20 bg-white border-b border-slate-200/50">
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center space-y-3 mb-12">
             <span className="text-[10px] font-black tracking-widest text-[#0a58ff] bg-blue-50 border border-blue-100 rounded-full px-3 py-1 inline-block uppercase">
               실태 보도자료 분석
             </span>
             <h2 className="text-2xl md:text-4xl font-serif font-black text-slate-950">
-              문구 한 줄이 왜 위험한지,<br className="sm:hidden" /> 숫자로 확인해 보세요.
+              광고 문구 하나,<br className="sm:hidden" /> 영업 정지로 이어질 수 있습니다.
             </h2>
           </div>
 
@@ -349,12 +353,12 @@ export default function App() {
               위험의 연쇄 전이
             </span>
             <h2 className="text-2xl md:text-4xl font-serif font-black text-slate-950">
-              문구 하나가 손실이 되기까지
+              사업을 하면 반드시 맞닥뜨리는 시련과 난관
             </h2>
           </div>
           <EscalationPipeline />
           <p className="text-center text-xs text-slate-500 font-bold">
-            “혹시, 지금 우리 브랜드 이야기 아닌가요?”
+              “처음에는 광고 반려 하나로 시작됩니다. 그러나 수정 비용, 노출 감소, 계정 제한과 기대 매출 손실로 번질 수 있습니다.”
           </p>
         </div>
       </section>
@@ -364,10 +368,10 @@ export default function App() {
         <div className="max-w-5xl mx-auto px-6 space-y-8">
           <div className="text-center max-w-xl mx-auto space-y-2">
             <span className="text-[10px] font-black tracking-widest text-rose-600 bg-rose-50 border border-rose-100 rounded-full px-3 py-1 inline-block uppercase">
-              광고·영업정지 손실 계산기
+              영업정지 손실 계산기
             </span>
             <h2 className="text-2xl md:text-4xl font-serif font-black text-slate-950">
-              광고 중단이 가져오는 가상 손실 시뮬레이션
+              영업정지 3개월, 우리 회사는 얼마를 놓치게 될까요?
             </h2>
           </div>
           <SuspensionLossCalculator />
@@ -381,17 +385,17 @@ export default function App() {
             성공 가이드라인
           </span>
           <h2 className="text-2xl md:text-4xl font-serif font-black text-slate-950">
-            해외에서 성공한 브랜드는<br /> 표현부터 다르게 봅니다.
+              영업 정지 후 수정하는 것과<br /> 발행 전 검수하는 것은 다릅니다.
           </h2>
           <div className="p-6 md:p-8 bg-white border border-slate-200 rounded-3xl text-left space-y-4 text-xs md:text-sm text-slate-600 leading-relaxed font-sans">
             <p>
-              해외 진출에 성공한 K-뷰티 브랜드의 공개 기록을 보면, 핵심은 단순히 “많이 팔았다”가 아닙니다.
+              위험한 문구가 나가기 전에 먼저 확인해야 합니다.
             </p>
             <p>
-              제품을 현지 시장에 맞게 바꾸고, 소비자가 이해하는 표현으로 바꾸고, 위험한 클레임은 조정했습니다. 해외에서는 한 단어가 제품 분류와 광고 심사 결과를 바꿀 수 있습니다.
+              위험 표현과 필요한 근거를 찾고, 구매 매력은 유지하며 다시 쓴 뒤 검수된 문구로 인스타툰을 완성합니다.
             </p>
             <p className="font-bold text-slate-800">
-              화려한 표현보다 중요한 건, 현지 기준에 맞는 표현입니다.
+              멈춘 일정과 광고비는 되돌릴 수 없기에 발행 전 검수가 먼저입니다.
             </p>
             <div className="pt-2 border-t border-slate-150 text-[11px] text-slate-400">
               ※ TRUSTA는 성과를 보장하지 않습니다. 대신 해외 발행 전, 위험한 문구를 먼저 발견하고 안전한 대체 문구로 바꾸는 구조를 만듭니다.
@@ -476,16 +480,16 @@ export default function App() {
               딜레마 해결
             </span>
             <h2 className="text-2xl md:text-4xl font-serif font-black text-slate-950 leading-tight">
-              검토하지 않으면 위험하고,<br className="sm:hidden" /> 매번 맡기면 비용이 커집니다.
+              검수만 하고 나몰라라하는 업체들과는 다릅니다.
             </h2>
           </div>
 
           <div className="bg-white border border-slate-200 p-6 md:p-8 rounded-3xl space-y-6 text-xs md:text-sm text-slate-600 leading-relaxed font-sans">
             <p>
-              대표님과 마케터가 매일 일본 약기법, 중국 광고법, 미국 FDA 표현 기준, 플랫폼 광고 정책을 확인할 수는 없습니다.
+              법에 걸리지 않는 말로만 바꾸고 끝내지 않습니다.
             </p>
             <p>
-              그렇다고 매번 전문가에게 맡기면 운영비가 커집니다. 한 달 콘텐츠가 75개만 되어도 건별 검토 비용은 빠르게 늘어납니다. 검토하지 않으면 위험하고, 매번 맡기면 비용이 커집니다. 이 딜레마 때문에 해외 진출은 자꾸 미뤄지고, 콘텐츠 운영은 느려집니다.
+              세계적으로 널리 쓰이는 직접반응 카피 원리를 바탕으로 고객의 문제, 제품을 선택할 이유, 믿을 근거와 다음 행동까지 다시 설계합니다.
             </p>
             <div className="p-4 bg-blue-50/50 border border-blue-100/50 rounded-2xl">
               <p className="font-bold text-slate-900 mb-1">💡 TRUSTA는 이 사이에 있습니다.</p>
@@ -587,20 +591,11 @@ export default function App() {
               문구 보정 결과
             </span>
             <h2 className="text-2xl md:text-4xl font-serif font-black text-slate-950">
-              위험 문구, 이렇게 바뀝니다
+              대체 문구가 아니라, 구매 이유까지 다시 씁니다.
             </h2>
-            <div className="text-sm text-slate-600 leading-relaxed font-sans max-w-lg mx-auto space-y-1">
-              <p>“100% 개선됩니다.” → “개인차가 있을 수 있습니다.”</p>
-              <p>“즉시 효과를 볼 수 있습니다.” → “사용 후 만족도 중심으로 안내합니다.”</p>
-              <p>“여드름을 치료합니다.” → “트러블 피부의 진정 사용감을 고려했습니다.”</p>
-              <p>“여드름을 완치합니다.” → “피부 고민 완화에 도움을 줄 수 있습니다.”</p>
-              <p>“최고의 안티에이징 제품.” → “많은 고객이 선택한 보습 케어 제품.”</p>
-              <p>“피부재생 효과.” → “건강한 피부 컨디션 관리를 돕는 케어.”</p>
-              <p>“염증 완화.” → “민감해진 피부를 편안하게 관리하는 데 도움을 줄 수 있습니다.”</p>
-              <p className="font-bold text-[#0a58ff] pt-2">
-                표현을 약하게 만드는 것이 아닙니다. 규정과 심사 기준에 맞는 표현으로 다시 설계하는 것입니다.
-              </p>
-            </div>
+            <p className="text-sm text-slate-600 leading-relaxed font-sans max-w-lg mx-auto">
+              금지 표현을 순한 말로 바꾸는 데서 끝내지 않습니다. 고객의 상황과 욕구, 제품의 사용 가치가 살아 있는 전환형 카피로 재설계합니다.
+            </p>
           </div>
 
           <CopyComparison />
@@ -608,17 +603,17 @@ export default function App() {
       </section>
 
       {/* 14. TRUSTA Multi-Channel Logic */}
-      <section className="py-20 bg-white border-b border-slate-200/50">
+      <section id="toon" className="py-20 bg-white border-b border-slate-200/50">
         <div className="max-w-5xl mx-auto px-6 space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <span className="text-[10px] font-black tracking-widest text-[#0a58ff] bg-blue-50 border border-blue-100 rounded-full px-3 py-1 inline-block uppercase font-sans">
               채널 믹스 설계
             </span>
             <h2 className="text-2xl md:text-4xl font-serif font-black text-slate-950">
-              TRUSTA Multi-Channel Logic
+              구매를 부르는 8컷 인스타툰
             </h2>
             <h3 className="text-base md:text-lg font-bold text-slate-700 font-sans">
-              하나의 메시지를 월간 콘텐츠 로드맵으로 확장합니다
+              고객이 구매 결정을 내리는 순서에 맞춰 여덟 장을 설계합니다.
             </h3>
             <div className="text-xs md:text-sm text-slate-600 leading-relaxed font-sans text-left space-y-3 bg-slate-50 border border-slate-150 p-6 rounded-3xl">
               <p>
@@ -657,10 +652,10 @@ export default function App() {
               운영 인터페이스
             </span>
             <h2 className="text-2xl md:text-4xl font-serif font-black text-slate-950 leading-tight">
-              TRUSTA Content Calendar
+              매달 검수 완료 인스타툰이 쌓입니다.
             </h2>
             <h3 className="text-base md:text-lg font-bold text-slate-700 font-sans">
-              설계된 콘텐츠 흐름이 한 달 캘린더 안에 정리됩니다
+              월간 기획, 대본, 디자인, 문구 검수, 수정과 리포트를 묶어 운영합니다.
             </h3>
             <div className="text-xs md:text-sm text-slate-600 leading-relaxed font-sans space-y-3">
               <p>
@@ -1022,7 +1017,7 @@ export default function App() {
               FAQ
             </span>
             <h2 className="text-2xl md:text-4xl font-serif font-black text-slate-950">
-              가장 자주 묻는 질문
+              자주 묻는 질문
             </h2>
           </div>
           <FAQSection />
@@ -1037,7 +1032,7 @@ export default function App() {
               Contact Us
             </span>
             <h2 className="text-2xl md:text-4xl font-serif font-black text-white">
-              무료 리스크 진단
+              광고 문구 무료 점검
             </h2>
           </div>
           <DiagnosticForm />
@@ -1049,10 +1044,10 @@ export default function App() {
         <div className="max-w-4xl mx-auto px-6 text-center space-y-8">
           <div className="space-y-4">
             <h3 className="text-2xl md:text-4xl font-serif font-black">
-              해외 시장은 넓습니다.<br /> 하지만 기준은 더 촘촘합니다.
+              광고 문구가 불안하거나,<br /> 인스타툰이 구매로 이어지지 않는다면.
             </h3>
             <p className="text-sm text-slate-400 max-w-lg mx-auto font-sans leading-relaxed">
-              제품은 준비됐는데 문구가 준비되지 않았다면, 아직 발행하기 이릅니다. K-뷰티 해외 진출 전, 문구부터 검수하세요.
+              현재 쓰는 광고 문구 그대로 보내주세요. 위험 표현은 줄이고, 구매 이유는 선명하게 정리합니다.
             </p>
           </div>
 
@@ -1066,7 +1061,7 @@ export default function App() {
               onClick={() => scrollToSection('contact')}
               className="px-8 py-4 bg-[#0a58ff] hover:bg-blue-600 text-white rounded-full text-xs md:text-sm font-black transition cursor-pointer"
             >
-              무료 리스크 진단 신청하기
+              광고 문구 무료 점검
             </button>
           </div>
 
